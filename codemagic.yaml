@@ -18,6 +18,11 @@ workflows:
     integrations:
       app_store_connect: MamanJoonASC
     environment:
+      ios_signing:
+        provisioning_profiles:
+          - mamanjoon_appstore
+        certificates:
+          - mamanjoon_distribution
       vars:
         BUNDLE_ID: "com.aliyazdian.mamanjoon"
         XCODE_PROJECT: "MamanJoon.xcodeproj"
