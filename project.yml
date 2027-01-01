@@ -30,6 +30,17 @@ targets:
     deploymentTarget: "15.0"
     info:
       path: MamanJoon/Sources/Info.plist
+      properties:
+        CFBundleDisplayName: Maman Joon McLean
+        LSRequiresIPhoneOS: true
+        UILaunchStoryboardName: LaunchScreen
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
     sources:
       - path: MamanJoon/Sources
       # The bundled web app is copied into the app bundle verbatim as the
