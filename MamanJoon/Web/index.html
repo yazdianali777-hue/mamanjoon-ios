@@ -1,0 +1,907 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" content="#0e3b2e" />
+<link rel="icon" href="data:," />
+<title>Maman Joon McLean — Persian Kitchen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Vazirmatn:wght@500;700&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --green:#0e8a9c; --green-2:#0a6b7a; --green-soft:#e6f5f7;
+    --saffron:#f26522; --saffron-bright:#ff7a33; --saffron-soft:#fdeee6;
+    --bg:#ffffff; --bg-2:#f6f8f7; --card:#ffffff;
+    --ink:#17211d; --ink-2:#55645e; --line:#e2e8e5;
+    --red:#b3402e;
+    --shadow:0 10px 30px rgba(14,59,46,.10);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1512; --bg-2:#111c18; --card:#15231e;
+      --ink:#eef4f1; --ink-2:#a7b8b1; --line:#26362f;
+      --green-soft:#12333a; --saffron-soft:#33200f;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:calc(92px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  }
+  button,[role="button"],a.btn,select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  img{display:block;max-width:100%}
+  .fa{font-family:"Vazirmatn",sans-serif}
+  h1,h2,.serif{font-family:"Lora",Georgia,serif}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;background:var(--green);color:#fff;overflow:hidden}
+  .hero-img{width:100%;height:250px;object-fit:cover;object-position:center 62%;display:block}
+  @media(min-width:760px){.hero-img{height:300px}}
+  @media(min-width:760px){.hero-img{height:400px}}
+  .hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,35,27,.18) 0%,rgba(10,35,27,0) 34%,rgba(10,35,27,.55) 72%,rgba(10,35,27,.92) 100%)}
+  .hero-content{position:absolute;left:0;right:0;bottom:0;padding:16px 20px 18px;max-width:1080px;margin:0 auto}
+  .hero-top{position:absolute;top:14px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:flex-start;z-index:2}
+  .open-pill{display:inline-flex;align-items:center;gap:7px;background:rgba(8,30,23,.72);backdrop-filter:blur(6px);color:#fff;font-size:.8rem;font-weight:700;padding:8px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.22)}
+  .open-dot{width:9px;height:9px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 3px rgba(74,222,128,.25)}
+  .open-pill.closed .open-dot{background:#f87171;box-shadow:0 0 0 3px rgba(248,113,113,.25)}
+  .halal-pill{background:var(--saffron-bright);color:#241703;font-size:.8rem;font-weight:800;padding:8px 13px;border-radius:999px}
+  .hero h1{margin:0;font-size:clamp(2.3rem,7vw,3.6rem);line-height:1.02;font-weight:700;letter-spacing:-.01em;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+  .hero h1 .fa{font-weight:700;font-size:.62em;vertical-align:.18em;margin-left:.35em;color:#ffd98a}
+  .hero-sub{margin:8px 0 0;font-size:1rem;color:#e8f2ee;max-width:34rem;line-height:1.5}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:.84rem;font-weight:600;color:#d9e9e2}
+  .hero-meta span{display:inline-flex;align-items:center;gap:6px}
+  .stars{color:#ffcf5c;letter-spacing:1px}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+  @media(min-width:760px){.wrap{padding:0 24px}}
+
+  /* ---------- QUICK ACTIONS ---------- */
+  .actions{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:-4px auto 0;transform:translateY(18px);position:relative;z-index:3}
+  .action{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);text-decoration:none;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:10px 6px 9px;font-size:.8rem;font-weight:700;text-align:center;min-height:64px}
+  .action svg{width:24px;height:24px;stroke:var(--green-2)}
+  @media (prefers-color-scheme: dark){.action svg{stroke:#7fc7ab}}
+  .action.primary{background:var(--green);border-color:var(--green);color:#fff}
+  .action.primary svg{stroke:#ffd98a}
+  .action:active{transform:scale(.97)}
+
+  /* ---------- SECTIONS ---------- */
+  section{margin-top:26px}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:6px}
+  .sec-head h2{margin:0;font-size:1.55rem;font-weight:700}
+  .sec-head .fa{color:var(--saffron);font-size:1.05rem;font-weight:700}
+  .sec-note{color:var(--ink-2);font-size:.92rem;line-height:1.55;margin:4px 0 14px;max-width:44rem}
+
+  /* ---------- MENU: SEARCH + CATEGORY LIST ---------- */
+  .search-row{margin-top:12px}
+  .search-row input{width:100%;border:1.5px solid var(--line);border-radius:12px;background:var(--bg-2);color:var(--ink);font:inherit;font-size:.95rem;padding:11px 14px;min-height:44px}
+  .search-row input:focus{outline:2px solid var(--saffron);outline-offset:1px;border-color:transparent}
+  .cat-list{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  .cat-card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;overflow:hidden;padding:0;text-align:left;font:inherit;color:var(--ink);cursor:pointer}
+  .cat-card img{width:100%;aspect-ratio:4/3;object-fit:cover}
+  .cat-card .cc-ph{width:100%;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--green-soft),var(--saffron-soft));font-family:"Vazirmatn",sans-serif;font-size:1.6rem;color:var(--green-2)}
+  .cat-card .cc-name{display:block;font-weight:800;font-size:.95rem;padding:10px 12px 2px}
+  .cat-card .cc-fa{display:block;font-family:"Vazirmatn",sans-serif;color:var(--saffron);font-weight:700;font-size:.82rem;padding:0 12px 10px}
+  .cat-sec-title{font-size:1.25rem;font-weight:800;margin:18px 0 0;color:var(--green-2)}
+  @media (prefers-color-scheme: dark){.cat-sec-title{color:#8fd3b6}}
+  .cat-row{display:flex;align-items:center;gap:12px;width:100%;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:8px 12px;cursor:pointer;font:inherit;color:var(--ink);text-align:left;min-height:56px}
+  .cat-row:active{transform:scale(.99)}
+  .cat-thumb{width:44px;height:44px;border-radius:10px;object-fit:cover;flex:none;background:var(--bg-2)}
+  .cat-thumb-ph{width:44px;height:44px;border-radius:10px;flex:none;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--green-soft),var(--saffron-soft));font-family:"Vazirmatn",sans-serif;font-size:1.05rem;color:var(--green-2)}
+  .cat-names{flex:1;min-width:0;line-height:1.3}
+  .cat-en{font-weight:800;font-size:.98rem}
+  .cat-fa{font-family:"Vazirmatn",sans-serif;color:var(--saffron);font-weight:700;font-size:.85rem}
+  .cat-count{font-size:.8rem;font-weight:700;color:var(--ink-2);white-space:nowrap}
+  .cat-chev{color:var(--ink-2);font-size:1.2rem;flex:none}
+
+  /* ---------- MENU: CATEGORY VIEW ---------- */
+  .mv-head{display:flex;align-items:center;gap:10px;margin:14px 0 2px}
+  .back-btn{border:1.5px solid var(--green);background:var(--card);color:var(--green-2);border-radius:999px;padding:8px 14px;font:inherit;font-size:.86rem;font-weight:800;cursor:pointer;min-height:40px;flex:none}
+  @media (prefers-color-scheme: dark){.back-btn{color:#9fd4bd}}
+  .mv-title{font-family:"Lora",serif;font-size:1.25rem;font-weight:700}
+  .mv-title .fa{color:var(--saffron);font-size:1rem}
+  .mv-count{margin-left:auto;font-size:.82rem;font-weight:700;color:var(--ink-2);white-space:nowrap}
+  .dish-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  @media(min-width:760px){.dish-grid{grid-template-columns:repeat(3,1fr)}}
+  @media(min-width:1080px){.dish-grid{grid-template-columns:repeat(4,1fr)}}
+  .dish{background:var(--card);border:1.5px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .dish.selected{border-color:var(--green);box-shadow:0 0 0 2px var(--green)}
+  .dish-photo{position:relative;aspect-ratio:4/3;background:var(--bg-2)}
+  .dish-photo img{width:100%;height:100%;object-fit:cover}
+  .dish-photo.no-photo{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--green-soft),var(--saffron-soft))}
+  .dish-photo.no-photo span{font-family:"Vazirmatn",sans-serif;font-size:1.6rem;color:var(--green-2);opacity:.55;padding:8px;text-align:center}
+  @media (prefers-color-scheme: dark){.dish-photo.no-photo span{color:#9fd4bd}}
+  .badge{position:absolute;top:8px;left:8px;background:var(--saffron-bright);color:#241703;font-size:.68rem;font-weight:800;padding:4px 9px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+  .dish-check{position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:50%;background:var(--green);color:#fff;display:none;align-items:center;justify-content:center;font-weight:800;font-size:.95rem;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+  .dish.selected .dish-check{display:flex}
+  .dish-body{padding:9px 10px 10px;display:flex;flex-direction:column;gap:3px;flex:1}
+  .dish-name{font-weight:800;font-size:.88rem;line-height:1.25}
+  .dish-fa{font-family:"Vazirmatn",sans-serif;color:var(--saffron);font-weight:700;font-size:.78rem}
+  .price{font-weight:800;color:var(--green-2);font-size:.95rem;white-space:nowrap}
+  @media (prefers-color-scheme: dark){.price{color:#8fd3b6}}
+  .pick-btn{margin-top:auto;width:100%;border:1.5px solid var(--green);background:var(--card);color:var(--green-2);border-radius:10px;padding:7px 6px;font:inherit;font-size:.82rem;font-weight:800;cursor:pointer;min-height:36px}
+  @media (prefers-color-scheme: dark){.pick-btn{color:#9fd4bd}}
+  .dish.selected .pick-btn{background:var(--green);color:#fff}
+  .empty-msg{grid-column:1/-1;text-align:center;color:var(--ink-2);padding:34px 10px;font-size:.95rem}
+
+  /* ---------- SELECTION BAR ---------- */
+  .sel-bar{position:fixed;left:0;right:0;bottom:calc(74px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));z-index:49;background:var(--green);color:#fff;box-shadow:0 -6px 24px rgba(0,0,0,.18);padding:10px 12px}
+  .sel-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .sel-info{font-weight:800;font-size:.92rem;margin-right:auto}
+  .sel-info small{display:block;font-weight:600;font-size:.75rem;opacity:.85}
+  .sel-btn{background:#fff;color:var(--green);border:none;border-radius:10px;padding:9px 12px;font:inherit;font-size:.82rem;font-weight:800;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;min-height:40px}
+  .sel-btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6)}
+  body.has-sel{padding-bottom:calc(170px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
+
+  .dish-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  .dish-row .price{margin-top:0}
+  .pickup-strip{background:var(--saffron);color:#fff;font-weight:700;font-size:.88rem;border-radius:10px;padding:10px 14px;margin-top:14px;text-align:center}
+  .cat-tabs{display:flex;gap:2px;overflow-x:auto;margin-top:12px;border-bottom:1.5px solid var(--line);scrollbar-width:none}
+  .cat-tabs::-webkit-scrollbar{display:none}
+  .cat-tabs button{flex:none;background:none;border:none;border-bottom:3px solid transparent;font:inherit;font-weight:700;font-size:.92rem;color:var(--ink-2);padding:9px 10px;cursor:pointer}
+  .cat-tabs button.on{color:var(--ink);border-bottom-color:var(--green)}
+
+  /* ---------- ITEM DETAIL ---------- */
+  .dish{cursor:pointer}
+  .qty-badge{position:absolute;top:8px;right:8px;background:var(--green);color:#fff;font-size:.75rem;font-weight:800;padding:4px 9px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+  .item-photo{border-radius:16px;overflow:hidden;margin-top:12px}
+  .item-photo img{width:100%;aspect-ratio:16/10;object-fit:cover}
+  .item-photo.no-photo{aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--green-soft),var(--saffron-soft))}
+  .item-photo.no-photo span{font-family:"Vazirmatn",sans-serif;font-size:2.4rem;color:var(--green-2);opacity:.55}
+  .item-name{font-size:1.35rem;font-weight:800;margin:14px 0 2px}
+  .item-fa{font-family:"Vazirmatn",sans-serif;color:var(--saffron);font-weight:700;font-size:1rem}
+  .item-desc{color:var(--ink-2);font-size:.93rem;line-height:1.6;margin:8px 0 0}
+  .item-price{font-size:1.2rem;font-weight:800;color:var(--green-2);margin-top:10px}
+  @media (prefers-color-scheme: dark){.item-price{color:#8fd3b6}}
+  .qty-row{display:flex;align-items:center;gap:16px;margin:16px 0 6px}
+  .qty-btn{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:1.3rem;font-weight:800;cursor:pointer}
+  .qty-num{font-size:1.25rem;font-weight:800;min-width:2ch;text-align:center}
+  .note-label{font-size:.78rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2);margin:14px 0 6px}
+  .note-input{width:100%;border:1.5px solid var(--line);border-radius:12px;background:var(--bg-2);color:var(--ink);font:inherit;font-size:.95rem;padding:11px 12px;min-height:64px;resize:vertical}
+  .add-btn{width:100%;margin-top:16px;background:var(--green);color:#fff;border:none;border-radius:13px;padding:15px 18px;font:inherit;font-size:1rem;font-weight:800;cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:54px}
+
+  /* ---------- CART ---------- */
+  .cart-line{display:flex;gap:10px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:13px;padding:9px 10px;margin-top:9px}
+  .cart-line img{width:52px;height:52px;border-radius:9px;object-fit:cover;flex:none}
+  .cart-line .cl-names{flex:1;min-width:0}
+  .cart-line .cl-name{font-weight:800;font-size:.9rem;line-height:1.25}
+  .cart-line .cl-note{font-size:.78rem;color:var(--ink-2)}
+  .cart-line .cl-price{font-weight:800;color:var(--green-2);white-space:nowrap}
+  @media (prefers-color-scheme: dark){.cart-line .cl-price{color:#8fd3b6}}
+  .mini-qty{display:flex;align-items:center;gap:7px}
+  .mini-qty button{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;cursor:pointer}
+  .upsell-row{display:flex;gap:9px;overflow-x:auto;padding:4px 0 8px;margin-top:8px}
+  .upsell{flex:none;width:118px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;overflow:hidden;text-align:left;font:inherit;color:var(--ink);cursor:pointer;padding:0}
+  .upsell img{width:100%;height:64px;object-fit:cover}
+  .upsell .u-name{display:block;font-size:.76rem;font-weight:800;padding:6px 8px 0;line-height:1.25}
+  .upsell .u-price{display:block;font-size:.76rem;font-weight:700;color:var(--green-2);padding:2px 8px 8px}
+  .cart-total{display:flex;justify-content:space-between;font-size:1.05rem;font-weight:800;margin:16px 0 6px}
+  .cart-note{color:var(--ink-2);font-size:.85rem;line-height:1.55}
+
+  /* ---------- OPTIONS / PROMO ---------- */
+  .rm-row{display:flex;align-items:center;gap:10px;background:var(--card);border:1.5px solid var(--line);border-radius:11px;padding:10px 12px;margin-top:8px;cursor:pointer;font-size:.93rem;font-weight:600}
+  .rm-row input{width:19px;height:19px;accent-color:var(--green)}
+  .goes{background:#e9f7f3;border-radius:14px;padding:6px 12px 10px;margin-top:16px}
+  @media (prefers-color-scheme: dark){.goes{background:#12302a}}
+  .promo-row{display:flex;gap:8px;margin-top:14px}
+  .promo-row input{flex:1;border:1.5px solid var(--line);border-radius:11px;background:var(--bg-2);color:var(--ink);font:inherit;font-size:.92rem;padding:11px 12px;text-transform:uppercase;min-width:0}
+  .promo-row button{border:none;background:var(--green);color:#fff;border-radius:11px;padding:0 18px;font:inherit;font-weight:800;cursor:pointer}
+  .promo-msg{font-size:.82rem;margin-top:6px;color:var(--green-2);font-weight:700}
+  .co-input{width:100%;border:1.5px solid var(--line);border-radius:11px;background:var(--bg-2);color:var(--ink);font:inherit;font-size:.95rem;padding:11px 12px;margin-top:8px}
+  .disc-line{display:flex;justify-content:space-between;font-weight:700;color:var(--green-2);margin-top:6px}
+  @media (prefers-color-scheme: dark){.promo-msg,.disc-line{color:#8fd3b6}}
+
+  /* ---------- INFO ---------- */
+  .info-grid{display:grid;gap:14px}
+  @media(min-width:760px){.info-grid{grid-template-columns:1fr 1fr}}
+  .info-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .info-card h3{margin:0 0 12px;font-size:1.05rem;font-family:"Lora",serif}
+  .num-card{direction:ltr;text-align:left;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--bg-2);margin-bottom:10px}
+  .num-card small{display:block;font-size:.72rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2);margin-bottom:4px}
+  .num-card .big{font-size:1.45rem;font-weight:800;letter-spacing:.01em}
+  .num-card .sub{font-size:.9rem;color:var(--ink-2);margin-top:2px;line-height:1.45}
+  .num-card a{color:inherit;text-decoration:none}
+  .hours-table{width:100%;border-collapse:collapse;font-size:.93rem}
+  .hours-table td{padding:7px 0;border-bottom:1px dashed var(--line)}
+  .hours-table tr:last-child td{border-bottom:none}
+  .hours-table td:last-child{text-align:right;font-weight:700}
+  .today-row td{color:var(--green-2);font-weight:800}
+  @media (prefers-color-scheme: dark){.today-row td{color:#8fd3b6}}
+  .order-btns{display:grid;gap:10px}
+  .order-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;text-decoration:none;border-radius:14px;padding:15px 18px;font-weight:800;font-size:1rem;min-height:56px}
+  .order-btn small{display:block;font-weight:600;font-size:.78rem;opacity:.85}
+  .ob-dd{background:#eb1700;color:#fff}
+  .ob-ue{background:#06c167;color:#062b1a}
+  .ob-call{background:var(--green);color:#fff}
+  .order-btn:active{transform:scale(.98)}
+
+  /* ---------- PROMO ---------- */
+  .promo{background:var(--saffron-soft);border:1.5px dashed var(--saffron);border-radius:14px;padding:16px 14px 14px;margin-bottom:14px;text-align:center}
+  .promo-en{display:block;font-weight:800;font-size:.98rem;line-height:1.4}
+  .promo-fa{display:block;color:var(--saffron);font-weight:700;font-size:.95rem;margin-top:3px;line-height:1.6}
+  .promo-code{margin-top:12px;width:100%;background:var(--card);border:2px solid var(--green);border-radius:12px;padding:12px 10px 10px;cursor:pointer;font:inherit;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--ink)}
+  .promo-code-text{font-size:1.75rem;font-weight:800;letter-spacing:.16em;color:var(--green-2);line-height:1.1}
+  @media(max-width:480px){.promo-code-text{font-size:1.12rem;letter-spacing:.07em}}
+  @media (prefers-color-scheme: dark){.promo-code-text{color:#8fd3b6}}
+  .promo-code .copy-state{font-size:.78rem;font-weight:700;color:var(--ink-2)}
+  .promo-code.copied{border-color:var(--saffron);background:var(--saffron-soft)}
+  .promo-code.copied .copy-state{color:var(--saffron)}
+  .promo-code:active{transform:scale(.98)}
+  .promo-mini{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;width:100%;background:var(--saffron-soft);border:1.5px dashed var(--saffron);border-radius:12px;padding:10px 14px;cursor:pointer;font:inherit;font-size:.86rem;font-weight:700;color:var(--ink);margin-bottom:2px;text-align:center}
+  .promo-mini svg{width:17px;height:17px;stroke:var(--saffron);flex:none}
+  .promo-mini .pm-code{font-weight:800;letter-spacing:.1em;color:var(--green-2)}
+  @media (prefers-color-scheme: dark){.promo-mini .pm-code{color:#8fd3b6}}
+  .promo-mini .fa{color:var(--saffron)}
+  .promo-mini .copy-state{font-size:.76rem;font-weight:700;color:var(--ink-2)}
+  .promo-mini.copied{border-style:solid}
+  .promo-mini:active{transform:scale(.99)}
+
+  .about{background:var(--green);color:#eaf4ef;border-radius:22px;padding:26px 22px;margin-top:38px;position:relative;overflow:hidden}
+  .about h2{margin:0 0 8px;color:#fff;font-size:1.5rem}
+  .about p{margin:0;line-height:1.7;font-size:.97rem;max-width:46rem}
+  .about .fa{color:#ffd98a}
+
+  footer{margin-top:36px;padding:22px 0 10px;border-top:1px solid var(--line);color:var(--ink-2);font-size:.85rem;line-height:1.7;text-align:center}
+  footer .fa{color:var(--saffron);font-weight:700}
+
+  /* ---------- STICKY BAR ---------- */
+  .sticky-bar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 24px rgba(0,0,0,.08);padding:10px 12px calc(10px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
+  .sticky-in{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:10px}
+  .sb-btn{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:800;font-size:.95rem;border-radius:13px;min-height:52px;border:1.5px solid var(--green);color:var(--green-2);background:var(--card)}
+  @media (prefers-color-scheme: dark){.sb-btn{color:#9fd4bd;border-color:#3d5c50}}
+  .sb-btn.main{background:var(--green);color:#fff;border-color:var(--green)}
+  .sb-btn svg{width:20px;height:20px;flex:none}
+  .sb-btn:active{transform:scale(.97)}
+</style>
+<link rel="apple-touch-icon" href="icon-180.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="Maman Joon McLean" />
+<link rel="manifest" href="manifest.webmanifest" />
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <img class="hero-img" src="assets-img/dd-platter-three.jpg" alt="Maman Joon family kabob platter — skewers of koobideh, chicken and barg kabob over saffron basmati rice with grilled tomatoes, salad and dips" />
+  <div class="hero-shade"></div>
+  <div class="hero-top">
+    <span class="open-pill" id="openPill"><span class="open-dot"></span><span id="openText">Open now · until 10:00 PM</span></span>
+    <span class="halal-pill">Persian Kitchen</span>
+  </div>
+  <div class="hero-content">
+    <h1>Maman Joon McLean <span class="fa">مامان جون مک‌لین</span></h1>
+    <p class="hero-sub">Flame-grilled kabobs, saffron rice and homestyle Persian stews — made the way Maman makes them.</p>
+    <div class="hero-meta">
+      <span>📍 1408 Chain Bridge Rd, McLean, VA</span>
+      <span>🕥 Open daily 10:30 AM – 10:00 PM</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ================= QUICK ACTIONS ================= -->
+  <nav class="actions" aria-label="Quick actions">
+    <a class="action primary" href="tel:+17036432444">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      Call Us
+    </a>
+    <a class="action" href="https://www.google.com/maps/search/?api=1&amp;query=Maman+Joon+Kitchen+1408+Chain+Bridge+Rd+McLean+VA+22101" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+      Directions
+    </a>
+    <a class="action" href="https://www.doordash.com/en-NZ/store/maman-joon-mclean-23121657/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      DoorDash
+    </a>
+    <a class="action" href="https://www.ubereats.com/store/maman-joon-kitchen/AV4zdoD-XMyg7CpAoYTYkA" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 21a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/><path d="M3 16h2.5l2-7h7l3.5 7H21"/><path d="M14.5 9V5h4l2 4"/></svg>
+      Uber Eats
+    </a>
+  </nav>
+
+  <!-- ================= MENU ================= -->
+  <section id="menu" aria-label="Menu">
+    <div class="sec-head">
+      <h2>Our Menu</h2>
+      <span class="fa">منوی مامان جون</span>
+    </div>
+    <button type="button" class="promo-mini" data-copy="MAMANJOONMOBILEAPP" aria-label="Copy the app-exclusive promo code MAMANJOONMOBILEAPP">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg>
+      <span>App exclusive — 10% off with code <span class="pm-code">MAMANJOONMOBILEAPP</span></span>
+      <span class="fa" dir="rtl" lang="fa">ویژه‌ی اپ — ۱۰٪ تخفیف با کد</span>
+      <span class="copy-state">Tap to copy</span>
+    </button>
+
+    <div class="pickup-strip">Pickup · McLean — 1408 Chain Bridge Rd · Open 10:30 AM – 10:00 PM</div>
+    <div class="cat-tabs" id="catTabs"></div>
+
+    <div id="menuHome">
+      <div class="search-row">
+        <input type="search" id="menuSearch" placeholder="Search the menu… try “koobideh”, “کوبیده” or “vegan”" aria-label="Search the menu in English or Persian" />
+      </div>
+      <h2 class="cat-sec-title">Categories</h2>
+      <div class="cat-list" id="catList"></div>
+    </div>
+
+    <div id="menuView" hidden>
+      <div class="mv-head">
+        <button type="button" class="back-btn" id="backBtn">← All categories</button>
+        <span class="mv-title" id="mvTitle"></span>
+        <span class="mv-count" id="mvCount"></span>
+      </div>
+      <div class="dish-grid" id="dishGrid"></div>
+    </div>
+  </section>
+
+  <!-- ================= ITEM DETAIL ================= -->
+  <div id="itemView" hidden>
+    <div class="mv-head">
+      <button type="button" class="back-btn" id="itemBackBtn">← Back</button>
+      <span class="mv-title" id="itemCrumb"></span>
+    </div>
+    <div id="itemBody"></div>
+  </div>
+
+  <!-- ================= CART ================= -->
+  <div id="cartView" hidden>
+    <div class="mv-head">
+      <button type="button" class="back-btn" id="cartBackBtn">← Back to menu</button>
+      <span class="mv-title">Your Cart <span class="fa">سبد سفارش</span></span>
+    </div>
+    <div id="cartBody"></div>
+  </div>
+
+  <!-- ================= VISIT / ORDER ================= -->
+  <section aria-label="Visit and order">
+    <div class="sec-head">
+      <h2>Visit or Order</h2>
+      <span class="fa">سفارش و آدرس</span>
+    </div>
+    <div class="info-grid">
+      <div class="info-card">
+        <h3>Find Us</h3>
+        <div class="num-card">
+          <small>Phone — Call to Order</small>
+          <a href="tel:+17036432444"><span class="big">(703) 643-2444</span></a>
+          <div class="sub">Call ahead and your kabobs will be hot off the grill when you arrive.</div>
+        </div>
+        <div class="num-card">
+          <small>Address</small>
+          <span class="big" style="font-size:1.15rem">1408 Chain Bridge Rd</span>
+          <div class="sub">McLean, VA 22101 · Free parking on site · Next to Z Burger</div>
+        </div>
+        <table class="hours-table" id="hoursTable" aria-label="Opening hours"></table>
+      </div>
+      <div class="info-card">
+        <h3>Order Delivery</h3>
+        <p class="order-loc" style="margin:0 0 12px;font-weight:800;font-size:.95rem">📍 Ordering from: <span style="color:var(--green-2)">McLean</span> — 1408 Chain Bridge Rd, McLean, VA</p>
+        <div class="promo" role="group" aria-label="App exclusive promo code">
+          <span class="promo-en">App exclusive — 10% off your order with code</span>
+          <span class="fa promo-fa" dir="rtl" lang="fa">ویژه‌ی اپ — ۱۰٪ تخفیف با کد</span>
+          <button type="button" class="promo-code" data-copy="MAMANJOONMOBILEAPP" aria-label="Copy promo code MAMANJOONMOBILEAPP">
+            <span class="promo-code-text">MAMANJOONMOBILEAPP</span>
+            <span class="copy-state">Tap to copy · <span class="fa">برای کپی کردن بزنید</span></span>
+          </button>
+        </div>
+        <div class="order-btns">
+          <a class="order-btn ob-call" href="https://order.online/business/1035908/store/maman-joon-mclean-23121657" target="_blank" rel="noopener">
+            <span>Order Online — McLean<small>1408 Chain Bridge Rd, McLean, VA · Pickup &amp; delivery</small></span><span aria-hidden="true">→</span>
+          </a>
+          <a class="order-btn ob-dd" href="https://www.doordash.com/en-NZ/store/maman-joon-mclean-23121657/" target="_blank" rel="noopener">
+            <span>DoorDash<small>Delivery &amp; pickup · McLean and nearby</small></span><span aria-hidden="true">→</span>
+          </a>
+          <a class="order-btn ob-ue" href="https://www.ubereats.com/store/maman-joon-kitchen/AV4zdoD-XMyg7CpAoYTYkA" target="_blank" rel="noopener">
+            <span>Uber Eats<small>Delivery &amp; pickup</small></span><span aria-hidden="true">→</span>
+          </a>
+          <a class="order-btn ob-call" href="tel:+17036432444">
+            <span>Call for Pickup<small>(703) 643-2444 · Ready in about 15–20 min</small></span><span aria-hidden="true">→</span>
+          </a>
+        </div>
+        <p class="sec-note" style="margin-top:14px">Checkout and payment always happen on the ordering sites above or at the counter — we run on Square in store, exactly as always; this app never takes a payment itself. Feeding a crowd? Our Family Platters serve 3–8 people — call us for catering.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <div class="about">
+    <h2>Like eating at Maman's house <span class="fa">— مثل خونه‌ی مامان</span></h2>
+    <p>“Maman Joon” means <em>dear mom</em> — and that's exactly how we cook. Our koobideh is ground fresh and seasoned with saffron and onion, our chicken marinates overnight, and the ghormeh sabzi simmers for hours until the herbs turn deep and rich. No shortcuts, just the food we grew up on, served in McLean every day.</p>
+  </div>
+
+  <footer>
+    Maman Joon Kitchen · 1408 Chain Bridge Rd, McLean, VA 22101 · <span dir="ltr">(703) 643-2444</span><br />
+    Open every day 10:30 AM – 10:00 PM · <span class="fa">نوش جان!</span> — bon appétit
+  </footer>
+</div>
+
+<!-- ================= SELECTION BAR ================= -->
+<div class="sel-bar" id="selBar" hidden>
+  <div class="sel-in">
+    <div class="sel-info"><span id="selText"></span><small>In your cart · <span class="fa">تو سبدته</span></small></div>
+    <button type="button" class="sel-btn" id="viewCartBtn">View Cart</button>
+    <button type="button" class="sel-btn ghost" id="clearSelBtn">Clear</button>
+  </div>
+</div>
+
+<!-- ================= STICKY BAR ================= -->
+<div class="sticky-bar">
+  <div class="sticky-in">
+    <a class="sb-btn" href="tel:+17036432444">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      Call
+    </a>
+    <a class="sb-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Maman+Joon+Kitchen+1408+Chain+Bridge+Rd+McLean+VA+22101" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+      Directions
+    </a>
+    <a class="sb-btn main" href="#menu" id="orderMenuBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      See Menu
+    </a>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------------- MENU DATA (from Maman Joon's live DoorDash / Postmates menus) ---------------- */
+  var CATS = [
+    {id:"all", label:"All", fa:"همه"},
+    {id:"kabobs", label:"Kabobs", fa:"کباب‌ها"},
+    {id:"platters", label:"Family Platters", fa:"سینی خانوادگی"},
+    {id:"stews", label:"Stews", fa:"خورشت‌ها"},
+    {id:"entrees", label:"Entrees", fa:"غذاهای اصلی"},
+    {id:"soups", label:"Soups", fa:"سوپ‌ها"},
+    {id:"appetizers", label:"Appetizers", fa:"پیش‌غذا"},
+    {id:"sandwiches", label:"Sandwiches", fa:"ساندویچ‌ها"},
+    {id:"sides", label:"Sides", fa:"دورچین و مخلفات"},
+    {id:"desserts", label:"Desserts", fa:"دسرها"},
+    {id:"drinks", label:"Drinks", fa:"نوشیدنی‌ها"}
+  ];
+  var CAT_NAMES = {kabobs:"Kabobs", platters:"Family Platters", stews:"Stews", entrees:"Entrees", soups:"Soups", appetizers:"Appetizers", sandwiches:"Sandwiches", sides:"Sides", desserts:"Desserts", drinks:"Drinks"};
+  var CAT_FA = {kabobs:"کباب‌ها", platters:"سینی خانوادگی", stews:"خورشت‌ها", entrees:"غذاهای اصلی", soups:"سوپ‌ها", appetizers:"پیش‌غذا", sandwiches:"ساندویچ‌ها", sides:"دورچین و مخلفات", desserts:"دسرها", drinks:"نوشیدنی‌ها"};
+
+  var MENU = [
+    // Kabobs — plates, single skewers, bowls & combos
+    {cat:"kabobs", name:"Beef Koobideh Kabob", fa:"کباب کوبیده", price:20.99, img:"assets-img/dd-koobideh.jpg", alt:"Two skewers of beef koobideh kabob with saffron rice and grilled tomato", badge:"#1 Most Liked", desc:"Two skewers of fresh ground beef with onion and our signature saffron seasoning, flame-grilled to perfection.", tags:["Gluten-free option"]},
+    {cat:"kabobs", name:"Chicken Kabob (Joojeh)", fa:"جوجه کباب", price:19.99, img:"assets-img/dd-chicken.jpg", alt:"Grilled saffron chicken kabob skewer with basmati rice and grilled tomatoes", badge:"#3 Most Liked", desc:"Chicken breast marinated overnight in saffron, lemon and yogurt — grilled juicy with light char.", tags:[]},
+    {cat:"kabobs", name:"Beef Chenjeh Kabob", fa:"کباب چنجه", price:21.99, img:"assets-img/dd-chenjeh.jpg", faCard:"چنجه", desc:"Tender chunks of prime beef marinated in saffron seasoning, flame-grilled. Deep, smoky flavor.", tags:[]},
+    {cat:"kabobs", name:"Filet Barg Kabob", fa:"کباب برگ", price:24.99, img:"assets-img/dd-barg.jpg", alt:"Sliced filet barg kabob served over rice", desc:"Thin-sliced beef tenderloin, saffron-marinated and grilled flat over open flame — the classic chelo kabob barg.", tags:["Premium cut"]},
+    {cat:"kabobs", name:"Lamb Kabob", fa:"کباب بره", price:24.99, img:"assets-img/dd-lamb.jpg", faCard:"بره", desc:"Cubes of prime lamb marinated with saffron and mint, flame-grilled to a tender finish.", tags:[]},
+    {cat:"kabobs", name:"Soltani Kabob", fa:"کباب سلطانی", price:29.99, img:"assets-img/dd-soltani.jpg", faCard:"سلطانی", desc:"A king's meal — one skewer of filet barg plus one skewer of koobideh on a bed of saffron rice.", tags:["Big appetite"]},
+    {cat:"kabobs", name:"Salmon Kabob", fa:"کباب ماهی", price:23.99, img:"assets-img/dd-salmon.jpg", alt:"Grilled salmon kabob plate with rice and vegetables", desc:"Fresh skinless salmon filet in saffron seasoning, grilled light, juicy and flavorful.", tags:["Gluten-free option"]},
+    {cat:"kabobs", name:"Skewer Beef Chenjeh Kabob", fa:"سیخ کباب چنجه", price:14.99, img:"assets-img/im8.png", faCard:"چنجه", desc:"A single skewer of saffron-marinated beef chenjeh, flame-grilled. Add rice or bread to build your meal.", tags:["Single skewer"]},
+    {cat:"kabobs", name:"Skewer Beef Koobideh Kabob", fa:"سیخ کباب کوبیده", price:7.99, img:"assets-img/dd-sk-koobideh.jpg", faCard:"کوبیده", desc:"A single skewer of our fresh ground beef koobideh with onion and saffron seasoning.", tags:["Single skewer"]},
+    {cat:"kabobs", name:"Skewer Chicken Breast Kabob", fa:"سیخ جوجه کباب", price:10.99, img:"assets-img/dd-sk-chicken.jpg", faCard:"جوجه", desc:"A single skewer of saffron chicken breast, marinated overnight and grilled juicy.", tags:["Single skewer"]},
+    {cat:"kabobs", name:"Skewer Salmon", fa:"سیخ ماهی سالمون", price:15.99, img:"assets-img/dd-sk-salmon.jpg", faCard:"ماهی", desc:"A single skewer of saffron-seasoned salmon, grilled light and flaky.", tags:["Single skewer"]},
+    {cat:"kabobs", name:"Skewer Veggie", fa:"سیخ سبزیجات", price:8.99, img:"assets-img/dd-sk-veggie.jpg", faCard:"سبزیجات", desc:"A skewer of flame-grilled seasonal vegetables — peppers, onion and tomato with a light char.", tags:["Single skewer","Vegan"]},
+    {cat:"kabobs", name:"X-Skewer Lamb", fa:"سیخ کباب بره", price:16.99, img:"assets-img/dd-sk-lamb.jpg", faCard:"بره", desc:"An extra skewer of tender lamb, saffron-marinated and flame-grilled — add it to any plate.", tags:["Single skewer"]},
+    {cat:"kabobs", name:"Kabob Bowl Combo", fa:"کاسه کباب ترکیبی", price:20.99, img:"assets-img/im13.webp", faCard:"کاسه کباب", desc:"Our kabob bowl — flame-grilled kabob served over saffron rice with grilled tomato.", tags:["Bowl"]},
+    {cat:"kabobs", name:"Combo 1 — Chicken & Koobideh", fa:"ترکیبی ۱", price:21.99, img:"assets-img/dd-combo1.jpg", faCard:"ترکیبی", badge:"#2 Most Liked", desc:"One skewer chicken kabob + one skewer beef koobideh. The best of both worlds.", tags:["Most popular"]},
+    {cat:"kabobs", name:"Combo 2 — Koobideh & Chenjeh", fa:"ترکیبی ۲", price:22.99, img:"assets-img/dd-combo2.jpg", faCard:"ترکیبی", desc:"Beef koobideh + beef chenjeh skewers with saffron rice.", tags:[]},
+    {cat:"kabobs", name:"Combo 3 — Chenjeh & Chicken", fa:"ترکیبی ۳", price:24.99, img:"assets-img/dd-combo3.jpg", faCard:"ترکیبی", desc:"Beef chenjeh + chicken kabob skewers with saffron rice.", tags:[]},
+    {cat:"kabobs", name:"Combo 4 — Koobideh & Lamb", fa:"ترکیبی ۴", price:28.99, img:"assets-img/dd-combo4.jpg", faCard:"ترکیبی", desc:"Beef koobideh + lamb kabob skewers with saffron rice.", tags:[]},
+    {cat:"kabobs", name:"Combo 5 — Chicken & Lamb", fa:"ترکیبی ۵", price:30.99, img:"assets-img/dd-combo5.jpg", faCard:"ترکیبی", desc:"Chicken kabob + lamb kabob skewers with saffron rice.", tags:[]},
+
+    // Family Platters
+    {cat:"platters", name:"Family Platter One · Feeds 2–3", fa:"سینی خانواده", price:80.99, img:"assets-img/dd-platter-one.jpg", alt:"Large family kabob platter with mixed skewers, saffron rice, salad and dips", desc:"Three skewers of beef koobideh, one skewer chenjeh and one skewer of chicken kabob, with choice of 3 sides and fresh-baked bread.", tags:["Serves 2–3","Great value"]},
+    {cat:"platters", name:"Family Platter Two · Feeds 4–6", fa:"سینی خانواده", price:103.99, img:"assets-img/dd-platter-two.jpg", faCard:"سینی", desc:"Four skewers of beef koobideh, one skewer chenjeh and two skewers of chicken kabob, with choice of 5 sides and fresh-baked bread.", tags:["Serves 4–6"]},
+    {cat:"platters", name:"Family Platter Three · Feeds 6–8", fa:"سینی خانواده", price:125.99, img:"assets-img/dd-platter-three.jpg", faCard:"سینی", desc:"Six skewers of beef koobideh, two skewers chenjeh and two skewers of chicken kabob, with choice of 6 sides and fresh-baked bread.", tags:["Serves 6–8","Party pick"]},
+
+    // Stews
+    {cat:"stews", name:"Ghormeh Sabzi", fa:"قرمه‌سبزی", price:19.55, img:"assets-img/dd-ghormeh-big.jpg", alt:"Bowl of ghormeh sabzi herb stew with beef and kidney beans, served with rice", desc:"Iran's beloved herb stew — cilantro, parsley, fenugreek and leeks simmered for hours with beef and kidney beans, served with saffron rice.", tags:["House favorite"]},
+    {cat:"stews", name:"Gheymeh Bademjan", fa:"قیمه بادمجان", price:19.55, img:"assets-img/dd-gheymeh-big.jpg", faCard:"قیمه", desc:"Slow-cooked yellow split-pea and beef stew with fried eggplant and tomato, over saffron rice.", tags:[]},
+    {cat:"stews", name:"Fesenjan", fa:"فسنجان", price:20.69, img:"assets-img/dd-fesenjan-big.jpg", alt:"Fesenjan walnut and pomegranate stew garnished with pomegranate seeds, with saffron rice", desc:"Rich walnut and pomegranate stew — sweet, tangy and deep — served with saffron rice.", tags:["Signature"]},
+    {cat:"stews", name:"Ghormeh Sabzi (Vegetarian)", fa:"قرمه‌سبزی گیاهی", price:18.99, img:"assets-img/dd-ghormeh-veg.jpg", faCard:"قرمه", desc:"The same slow-simmered herb stew, made with tofu instead of beef.", tags:["Vegetarian"]},
+
+    // Entrees
+    {cat:"entrees", name:"Falafel Entrée", fa:"فلافل", price:17.99, img:"assets-img/dd-falafelentree.jpg", faCard:"فلافل", desc:"Crisp, herb-packed falafel served with rice or bread, salad and tahini.", tags:["Vegan"]},
+
+    // Soups
+    {cat:"soups", name:"Ash Reshteh", fa:"آش رشته", price:9.19, img:"assets-img/dd-ash.jpg", faCard:"آش", desc:"Hearty Persian noodle and herb soup with beans, topped with kashk and fried onion.", tags:["Vegetarian","Comfort food"]},
+    {cat:"soups", name:"Lanka's Lentil Soup (Adasi)", fa:"عدسی", price:11.50, img:"assets-img/dd-lentil.jpg", faCard:"عدسی", desc:"Slow-simmered lentil soup with onion and warm spices — simple, hearty and wholesome.", tags:["Vegan","Comfort food"]},
+    {cat:"soups", name:"Chicken Barley Soup", fa:"سوپ جو با مرغ", price:8.05, img:"assets-img/dd-barley-new.jpg", faCard:"سوپ جو", desc:"Comforting chicken and barley soup with vegetables and herbs.", tags:["Comfort food"]},
+
+    // Appetizers
+    {cat:"appetizers", name:"Hummus", fa:"حمص", price:7.50, img:"assets-img/dd-hummus.jpg", alt:"Hummus platter with olive oil, pita, cucumber, tomatoes and olives", desc:"Silky chickpea hummus with olive oil and warm pita.", tags:["Vegan","Most ordered"]},
+    {cat:"appetizers", name:"Mast-o-Khiar", fa:"ماست و خیار", price:7.50, img:"assets-img/dd-mastkhiar.jpg", faCard:"ماست", desc:"Cool yogurt with crunchy Persian cucumber, mint and a touch of sea salt. Comes with most entrées — or enjoy a full bowl.", tags:["Vegetarian"]},
+    {cat:"appetizers", name:"Must O Mooser", fa:"ماست و موسیر", price:7.50, img:"assets-img/dd-mastmooser.jpg", faCard:"موسیر", desc:"Cool yogurt folded with shallots (mooser) and dried mint — a classic Persian starter, served with bread.", tags:["Vegetarian"]},
+    {cat:"appetizers", name:"Kashk-o-Bademjan", fa:"کشک بادمجان", price:8.65, img:"assets-img/im3.webp", faCard:"کشک", desc:"Smoky mashed eggplant with whey (kashk), fried onion and mint oil, served with bread.", tags:["Vegetarian"]},
+    {cat:"appetizers", name:"Maman's Salad Small", fa:"سالاد مامان (کوچک)", price:8.05, img:"assets-img/dd-saladsmall.jpg", faCard:"سالاد", desc:"Maman's house salad — crisp greens, tomato, cucumber and onion with our house dressing. Small size.", tags:["Fresh"]},
+    {cat:"appetizers", name:"Maman's Salad Large", fa:"سالاد مامان (بزرگ)", price:12.65, img:"assets-img/dd-saladlarge.jpg", faCard:"سالاد", desc:"Maman's house salad in the large size — made for the table to share.", tags:["Fresh","For sharing"]},
+    {cat:"appetizers", name:"Shirazi Salad", fa:"سالاد شیرازی", price:7.50, img:"assets-img/dd-shirazi.jpg", faCard:"شیرازی", desc:"Diced cucumber, tomato and onion with lemon and dried mint — bright and crunchy.", tags:["Vegan","Gluten-free"]},
+    {cat:"appetizers", name:"Dolmeh", fa:"دلمه", price:7.50, img:"assets-img/dd-dolmeh.jpg", alt:"Appetizer platter with pita, olives, cucumber and tomatoes", desc:"Grape leaves stuffed with seasoned rice and herbs — a classic Persian appetizer.", tags:["Vegan"]},
+
+    // Sandwiches
+    {cat:"sandwiches", name:"Koobideh Kabob Sandwich", fa:"ساندویچ کوبیده", price:16.99, img:"assets-img/dd-sand-koobideh2.jpg", faCard:"ساندویچ", desc:"A full skewer of beef koobideh wrapped in fresh bread with tomato, onion and herbs.", tags:["Handheld"]},
+    {cat:"sandwiches", name:"Chicken Kabob Sandwich", fa:"ساندویچ جوجه", price:16.99, img:"assets-img/dd-sand-chicken2.jpg", faCard:"ساندویچ", desc:"Grilled saffron chicken wrapped in fresh bread with pickles and house sauce.", tags:["Handheld"]},
+    {cat:"sandwiches", name:"Chenjeh Sandwich", fa:"ساندویچ چنجه", price:17.99, img:"assets-img/dd-sand-chenjeh.jpg", faCard:"ساندویچ", desc:"Tender beef chenjeh wrapped in fresh bread with tomato, onion and herbs.", tags:["Handheld"]},
+    {cat:"sandwiches", name:"Salmon Sandwich", fa:"ساندویچ ماهی", price:17.99, img:"assets-img/dd-sand-salmon2.jpg", faCard:"ساندویچ", desc:"Grilled salmon in fresh bread with herbs and lemon.", tags:["Handheld"]},
+    {cat:"sandwiches", name:"Lamb Sandwich", fa:"ساندویچ بره", price:19.99, img:"assets-img/dd-sand-lamb.jpg", faCard:"ساندویچ", desc:"Grilled lamb kabob wrapped in fresh bread with tomato, onion and herbs.", tags:["Handheld"]},
+    {cat:"sandwiches", name:"Falafel Sandwich", fa:"ساندویچ فلافل", price:15.99, img:"assets-img/dd-sand-falafel.jpg", faCard:"فلافل", desc:"Crisp falafel wrapped in fresh bread with salad and tahini.", tags:["Handheld","Vegan"]},
+
+    // Sides
+    {cat:"sides", name:"Basmati Rice", fa:"برنج باسماتی", price:9.19, img:"assets-img/dd-rice.jpg", faCard:"برنج", desc:"A generous side of steamed saffron basmati rice.", tags:[]},
+    {cat:"sides", name:"Side Of Bread", fa:"نان", price:2.29, img:"assets-img/dd-bread.jpg", faCard:"نان", desc:"Fresh-baked bread — the essential kabob companion.", tags:[]},
+    {cat:"sides", name:"Falafel Side", fa:"فلافل", price:7.50, img:"assets-img/dd-falafelside.jpg", faCard:"فلافل", desc:"A side of crisp, herb-packed falafel with tahini.", tags:["Vegan"]},
+    {cat:"sides", name:"Tahdig", fa:"ته‌دیگ", price:7.50, img:"assets-img/im19.jpg", faCard:"ته‌دیگ", desc:"The prized crispy golden rice crust from the bottom of the pot — when the day's pot allows!", tags:["While it lasts"]},
+    {cat:"sides", name:"Torshi", fa:"ترشی", price:6.35, img:"assets-img/dd-torshi.jpg", faCard:"ترشی", desc:"Persian pickled vegetables — tangy and crunchy, the classic kabob sidekick.", tags:["Vegan"]},
+    {cat:"sides", name:"Seer Torshi", fa:"سیر ترشی", price:5.75, img:"assets-img/dd-seertorshi.jpg", faCard:"سیر ترشی", desc:"Aged pickled garlic — mellow, dark and sweet-tart.", tags:["Vegan"]},
+    {cat:"sides", name:"Chickpeas", fa:"نخود", price:6.90, img:"assets-img/dd-chickpeas.jpg", faCard:"نخود", desc:"Seasoned chickpeas — a simple, satisfying little side.", tags:["Vegan"]},
+    {cat:"sides", name:"Grilled Tomatoes 3 pcs", fa:"گوجه کبابی (۳ عدد)", price:2.99, img:"assets-img/dd-tomatoes.jpg", faCard:"گوجه", desc:"Three flame-grilled tomatoes — juicy, soft and lightly charred.", tags:[]},
+    {cat:"sides", name:"Grilled Tomatoes 6 pcs", fa:"گوجه کبابی (۶ عدد)", price:4.99, img:"assets-img/dd-tomatoes6.jpg", faCard:"گوجه", desc:"Six flame-grilled tomatoes — enough for the whole table.", tags:[]},
+    {cat:"sides", name:"Flame-Grilled Onion Skewer", fa:"سیخ پیاز کبابی", price:3.45, img:"assets-img/dd-onion.jpg", faCard:"پیاز", desc:"A skewer of onion flame-grilled until sweet, with charred edges.", tags:["Vegan"]},
+    {cat:"sides", name:"Spicy Green Sauce", fa:"سس سبز تند", price:1.15, img:"assets-img/dd-greensauce.jpg", faCard:"سس سبز", desc:"Our spicy green herb sauce — a little heat for your kabob.", tags:["Spicy"]},
+
+    // Desserts
+    {cat:"desserts", name:"Baklava", fa:"باقلوا", price:8.05, img:"assets-img/im20.jpg", alt:"Pieces of golden baklava with pistachio", desc:"Flaky layers of filo, nuts and honey syrup — the sweet finish every Persian meal deserves.", tags:["Sweet finish"]},
+    {cat:"desserts", name:"Shole Zard", fa:"شله‌زرد", price:8.05, img:"assets-img/im21.jpg", faCard:"شله‌زرد", desc:"Persian saffron rice pudding with rosewater, cinnamon and slivered almonds.", tags:["Gluten-free"]},
+
+    // Drinks
+    {cat:"drinks", img:"assets-img/dd-doogh.jpg", name:"Home Made Doogh", fa:"دوغ خانگی", price:3.45, faCard:"دوغ", desc:"Homemade doogh — the classic Persian yogurt drink with mint, served ice cold.", tags:[]},
+    {cat:"drinks", name:"Bottled Soda", fa:"نوشابه بطری", img:"assets-img/dd-soda.jpg", price:3.79, faCard:"نوشابه", desc:"Bottled soda, chilled and ready to go.", tags:[]},
+    {cat:"drinks", name:"Bottled Water", fa:"آب معدنی", price:2.99, img:"assets-img/dd-water.jpg", faCard:"آب", desc:"A bottle of still water.", tags:[]},
+    {cat:"drinks", name:"Large Fountain Drinks", fa:"نوشابه دستگاهی بزرگ", img:"assets-img/dd-fountain-large.jpg", price:4.05, faCard:"نوشابه", desc:"Large fountain soft drink.", tags:[]},
+    {cat:"drinks", name:"Regular Fountain Drinks", fa:"نوشابه دستگاهی معمولی", img:"assets-img/dd-fountain-reg.jpg", price:3.55, faCard:"نوشابه", desc:"Regular fountain soft drink.", tags:[]}
+  ];
+
+  var catList = document.getElementById("catList");
+  var menuHome = document.getElementById("menuHome");
+  var menuView = document.getElementById("menuView");
+  var dishGrid = document.getElementById("dishGrid");
+  var mvTitle = document.getElementById("mvTitle");
+  var mvCount = document.getElementById("mvCount");
+  var backBtn = document.getElementById("backBtn");
+  var searchInput = document.getElementById("menuSearch");
+  var selBar = document.getElementById("selBar");
+  var selText = document.getElementById("selText");
+  var cart = {};
+  var searching = false;
+  var currentTitle = "", currentItems = [];
+  var itemIdx = null, itemQty = 1, returnTo = "home";
+  var promoOn = false, coName = "", coPhone = "";
+  var itemView = document.getElementById("itemView");
+  var itemBody = document.getElementById("itemBody");
+  var cartView = document.getElementById("cartView");
+  var cartBody = document.getElementById("cartBody");
+
+  function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+  function money(n){ return "$" + n.toFixed(2); }
+
+  CATS.forEach(function(c){
+    if(c.id === "all") return;
+    var items = MENU.filter(function(d){ return d.cat === c.id; });
+    if(!items.length) return;
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "cat-card";
+    var first = items[0];
+    var thumb = first.img
+      ? '<img loading="lazy" src="' + first.img + '" alt="" />'
+      : '<span class="cc-ph">' + (first.faCard || first.fa) + '</span>';
+    b.innerHTML = thumb +
+      '<span class="cc-name">' + c.label + '</span>' +
+      '<span class="cc-fa">' + c.fa + '</span>';
+    b.addEventListener("click", function(){ openCat(c.id); });
+    catList.appendChild(b);
+  });
+
+  var catTabs = document.getElementById("catTabs");
+  var popBtn = document.createElement("button");
+  popBtn.type = "button"; popBtn.textContent = "Popular items";
+  popBtn.addEventListener("click", function(){
+    var items = [];
+    MENU.forEach(function(d, i){ if(d.badge) items.push({d:d, i:i}); });
+    showView('Popular items <span class="fa">پرفروش‌ها</span>', items);
+  });
+  catTabs.appendChild(popBtn);
+  CATS.forEach(function(c){
+    if(c.id === "all") return;
+    var t = document.createElement("button");
+    t.type = "button"; t.textContent = c.label;
+    t.addEventListener("click", function(){ openCat(c.id); });
+    catTabs.appendChild(t);
+  });
+
+  function dishCard(d, idx){
+    var el = document.createElement("article");
+    el.className = "dish";
+    var q = cart[idx] ? cart[idx].qty : 0;
+    var badge2 = q ? '<span class="qty-badge">' + q + ' in cart</span>' : '';
+    var photo;
+    if(d.img){
+      photo = '<div class="dish-photo"><img loading="lazy" src="' + d.img + '" alt="' + (d.alt || d.name) + '" />' +
+        (d.badge ? '<span class="badge">' + d.badge + '</span>' : '') + badge2 + '</div>';
+    } else {
+      photo = '<div class="dish-photo no-photo"><span>' + (d.faCard || d.fa) + '</span>' +
+        (d.badge ? '<span class="badge">' + d.badge + '</span>' : '') + badge2 + '</div>';
+    }
+    el.innerHTML = photo +
+      '<div class="dish-body">' +
+        '<div class="dish-row"><div class="dish-name">' + d.name + '</div><div class="price">' + money(d.price) + '</div></div>' +
+        '<div class="dish-fa">' + d.fa + '</div>' +
+      '</div>';
+    el.addEventListener("click", function(){ openItem(idx); });
+    return el;
+  }
+
+  function showView(titleHTML, items){
+    currentTitle = titleHTML; currentItems = items;
+    menuHome.hidden = true; itemView.hidden = true; cartView.hidden = true; menuView.hidden = false;
+    mvTitle.innerHTML = titleHTML;
+    mvCount.textContent = items.length + (items.length === 1 ? " item" : " items");
+    dishGrid.innerHTML = "";
+    if(!items.length){
+      var e = document.createElement("div");
+      e.className = "empty-msg";
+      e.textContent = "Nothing matches that search — try “kabob” or “stew”.";
+      dishGrid.appendChild(e);
+      return;
+    }
+    items.forEach(function(pair){ dishGrid.appendChild(dishCard(pair.d, pair.i)); });
+  }
+
+  function openCat(id){
+    searching = false;
+    var items = [];
+    MENU.forEach(function(d, i){ if(d.cat === id) items.push({d:d, i:i}); });
+    showView(CAT_NAMES[id] + ' <span class="fa">' + (CAT_FA[id] || "") + '</span>', items);
+    document.getElementById("menu").scrollIntoView();
+  }
+
+  function goHome(){
+    searching = false;
+    menuView.hidden = true; itemView.hidden = true; cartView.hidden = true; menuHome.hidden = false;
+  }
+  backBtn.addEventListener("click", function(){
+    if(searching) searchInput.value = "";
+    goHome();
+  });
+
+  searchInput.addEventListener("input", function(){
+    var q = searchInput.value.trim().toLowerCase();
+    if(!q){ if(searching) goHome(); return; }
+    searching = true;
+    var items = [];
+    MENU.forEach(function(d, i){
+      var hay = (d.name + " " + d.fa + " " + d.desc + " " + (d.tags||[]).join(" ")).toLowerCase();
+      if(hay.indexOf(q) !== -1) items.push({d:d, i:i});
+    });
+    showView("Search results", items);
+  });
+
+  function cartList(){
+    var out = [];
+    MENU.forEach(function(d, i){ if(cart[i]) out.push({d:d, i:i, qty:cart[i].qty, note:cart[i].note || ""}); });
+    return out;
+  }
+  function cartCount(){ return cartList().reduce(function(s, x){ return s + x.qty; }, 0); }
+  function cartTotal(){ return cartList().reduce(function(s, x){ return s + x.qty * x.d.price; }, 0); }
+  function updateSelBar(){
+    var n = cartCount();
+    if(!n){
+      selBar.hidden = true; document.body.classList.remove("has-sel");
+      return;
+    }
+    selText.textContent = "🛒 " + n + (n === 1 ? " item" : " items") + " · " + money(cartTotal());
+    selBar.hidden = false; document.body.classList.add("has-sel");
+  }
+  function refreshGrid(){
+    if(!menuView.hidden && currentItems.length) showView(currentTitle, currentItems);
+  }
+  document.getElementById("clearSelBtn").addEventListener("click", function(){
+    cart = {}; updateSelBar(); refreshGrid();
+  });
+  document.getElementById("viewCartBtn").addEventListener("click", function(){ openCart(); });
+
+  function openItem(idx){
+    itemIdx = idx;
+    var d = MENU[idx];
+    itemQty = cart[idx] ? cart[idx].qty : 1;
+    returnTo = menuView.hidden ? "home" : "view";
+    menuHome.hidden = true; menuView.hidden = true; cartView.hidden = true; itemView.hidden = false;
+    document.getElementById("itemCrumb").textContent = CAT_NAMES[d.cat] || "";
+    var photo = d.img
+      ? '<div class="item-photo"><img src="' + d.img + '" alt="' + (d.alt || d.name) + '" /></div>'
+      : '<div class="item-photo no-photo"><span>' + (d.faCard || d.fa) + '</span></div>';
+    var RM = { sandwiches:["Tomato","Onion","Lettuce","Pickles"], kabobs:["Grilled Tomato","Onion"], platters:["Grilled Tomato","Onion"], entrees:["Grilled Tomato","Onion"] };
+    var rmList = RM[d.cat] || [];
+    var rmHTML = "";
+    if(rmList.length){
+      rmHTML = '<div class="note-label">Click to remove</div>' + rmList.map(function(r){
+        return '<label class="rm-row"><input type="checkbox" class="rm-box" value="' + r + '" checked /> ' + r + '</label>';
+      }).join("");
+    }
+    itemBody.innerHTML = photo +
+      '<div class="item-name">' + d.name + '</div>' +
+      '<div class="item-fa">' + d.fa + '</div>' +
+      (d.desc ? '<p class="item-desc">' + d.desc + '</p>' : '') +
+      '<div class="item-price">' + money(d.price) + '</div>' +
+      '<div class="qty-row"><button type="button" class="qty-btn" id="qMinus" aria-label="One less">−</button><span class="qty-num" id="qNum">' + itemQty + '</span><button type="button" class="qty-btn" id="qPlus" aria-label="One more">+</button></div>' +
+      rmHTML +
+      '<div class="note-label">Special instructions</div>' +
+      '<textarea class="note-input" id="itemNote" placeholder="Anything we should know? (e.g. no onion)">' + esc(cart[idx] ? (cart[idx].note || "") : "") + '</textarea>' +
+      '<button type="button" class="add-btn" id="addToCartBtn"><span>' + (cart[idx] ? "Update Cart" : "Add to Cart") + '</span><span id="addPrice">' + money(d.price * itemQty) + '</span></button>';
+    function syncQty(){
+      document.getElementById("qNum").textContent = itemQty;
+      document.getElementById("addPrice").textContent = money(d.price * itemQty);
+    }
+    document.getElementById("qMinus").addEventListener("click", function(){ if(itemQty > 1) itemQty--; syncQty(); });
+    document.getElementById("qPlus").addEventListener("click", function(){ itemQty++; syncQty(); });
+    document.getElementById("addToCartBtn").addEventListener("click", function(){
+      var removed = [];
+      itemBody.querySelectorAll(".rm-box").forEach(function(b){ if(!b.checked) removed.push(b.value); });
+      var typed = document.getElementById("itemNote").value.trim();
+      var note = (removed.length ? "No: " + removed.join(", ") + "." : "") + (typed ? (removed.length ? " " : "") + typed : "");
+      cart[itemIdx] = {qty: itemQty, note: note};
+      updateSelBar();
+      if(returnTo === "view"){ itemView.hidden = true; refreshGrid(); }
+      else { goHome(); }
+    });
+    document.getElementById("menu").scrollIntoView();
+  }
+  document.getElementById("itemBackBtn").addEventListener("click", function(){
+    if(returnTo === "view"){ itemView.hidden = true; menuView.hidden = false; }
+    else { goHome(); }
+  });
+
+  function openCart(){
+    menuHome.hidden = true; menuView.hidden = true; itemView.hidden = true; cartView.hidden = false;
+    renderCart();
+    document.getElementById("menu").scrollIntoView();
+  }
+  document.getElementById("cartBackBtn").addEventListener("click", function(){ goHome(); });
+
+  function renderCart(){
+    var items = cartList();
+    if(!items.length){
+      cartBody.innerHTML = '<div class="empty-msg">Your cart is empty — pick a category and tap a dish to add it.</div>';
+      return;
+    }
+    var html = items.map(function(x){
+      return '<div class="cart-line">' +
+        (x.d.img ? '<img src="' + x.d.img + '" alt="" />' : '') +
+        '<div class="cl-names"><div class="cl-name">' + x.d.name + '</div>' + (x.note ? '<div class="cl-note">“' + esc(x.note) + '”</div>' : '') + '</div>' +
+        '<div class="mini-qty"><button type="button" data-dec="' + x.i + '" aria-label="One less">−</button><span>' + x.qty + '</span><button type="button" data-inc="' + x.i + '" aria-label="One more">+</button></div>' +
+        '<div class="cl-price">' + money(x.d.price * x.qty) + '</div></div>';
+    }).join("");
+    var ups = [];
+    MENU.forEach(function(d, i){ if((d.cat === "drinks" || d.cat === "sides") && !cart[i]) ups.push({d:d, i:i}); });
+    ups = ups.slice(0, 6);
+    if(ups.length){
+      html += '<div class="goes"><div class="note-label" style="margin-top:10px">Goes well with</div><div class="upsell-row">' +
+        ups.map(function(x){ return '<button type="button" class="upsell" data-ups="' + x.i + '">' + (x.d.img ? '<img src="' + x.d.img + '" alt="" />' : '') + '<span class="u-name">' + x.d.name + '</span><span class="u-price">+ ' + money(x.d.price) + '</span></button>'; }).join("") + '</div></div>';
+    }
+    var gross = cartTotal();
+    var disc = promoOn ? gross * 0.10 : 0;
+    html += '<div class="promo-row"><input id="promoInput" type="text" placeholder="PROMO CODE" autocomplete="off" /><button type="button" id="promoApply">Apply</button></div>' +
+      '<div class="promo-msg" id="promoMsg">' + (promoOn ? "MAMANJOONMOBILEAPP applied — 10% off" : "") + '</div>' +
+      '<div class="cart-total" style="margin-top:12px"><span>Subtotal</span><span>' + money(gross) + '</span></div>' +
+      (promoOn ? '<div class="disc-line"><span>App discount (10%)</span><span>−' + money(disc) + '</span></div>' : '') +
+      '<div class="cart-total"><span>Total</span><span>' + money(gross - disc) + '</span></div>' +
+      '<div class="note-label" style="margin-top:16px">Your contact (for pickup)</div>' +
+      '<input class="co-input" id="coName" type="text" placeholder="Your name" autocomplete="name" />' +
+      '<input class="co-input" id="coPhone" type="tel" placeholder="Phone number" autocomplete="tel" />' +
+      '<p class="cart-note" style="margin-top:12px">Checkout and payment happen on the ordering sites below — or call us and read out your list.</p>' +
+      '<div class="order-btns">' +
+      '<a class="order-btn ob-call" href="https://order.online/business/1035908/store/maman-joon-mclean-23121657" target="_blank" rel="noopener"><span>Order Online — McLean<small>Pickup &amp; delivery</small></span><span aria-hidden="true">→</span></a>' +
+      '<a class="order-btn ob-dd" href="https://www.doordash.com/en-NZ/store/maman-joon-mclean-23121657/" target="_blank" rel="noopener"><span>DoorDash<small>Delivery &amp; pickup</small></span><span aria-hidden="true">→</span></a>' +
+      '<a class="order-btn ob-ue" href="https://www.ubereats.com/store/maman-joon-kitchen/AV4zdoD-XMyg7CpAoYTYkA" target="_blank" rel="noopener"><span>Uber Eats<small>Delivery &amp; pickup</small></span><span aria-hidden="true">→</span></a>' +
+      '<a class="order-btn ob-call" href="tel:+17036432444"><span>Call the restaurant<small>(703) 643-2444</small></span><span aria-hidden="true">→</span></a>' +
+      '</div>' +
+      '<button type="button" class="pick-btn" id="copyListBtn2" style="margin-top:12px">Copy my order list</button>';
+    cartBody.innerHTML = html;
+    cartBody.querySelectorAll("[data-inc]").forEach(function(b){
+      b.addEventListener("click", function(){ var i = +b.getAttribute("data-inc"); cart[i].qty++; updateSelBar(); renderCart(); });
+    });
+    cartBody.querySelectorAll("[data-dec]").forEach(function(b){
+      b.addEventListener("click", function(){ var i = +b.getAttribute("data-dec"); cart[i].qty--; if(cart[i].qty <= 0) delete cart[i]; updateSelBar(); renderCart(); refreshGrid(); });
+    });
+    cartBody.querySelectorAll("[data-ups]").forEach(function(b){
+      b.addEventListener("click", function(){ var i = +b.getAttribute("data-ups"); cart[i] = {qty: 1, note: ""}; updateSelBar(); renderCart(); });
+    });
+    var nameEl = document.getElementById("coName"), phoneEl = document.getElementById("coPhone");
+    nameEl.value = coName; phoneEl.value = coPhone;
+    nameEl.addEventListener("input", function(){ coName = nameEl.value; });
+    phoneEl.addEventListener("input", function(){ coPhone = phoneEl.value; });
+    document.getElementById("promoApply").addEventListener("click", function(){
+      var code = document.getElementById("promoInput").value.trim().toUpperCase();
+      var msg = document.getElementById("promoMsg");
+      if(code === "MAMANJOONMOBILEAPP"){ promoOn = true; renderCart(); }
+      else { msg.textContent = "That code is not active in the app."; }
+    });
+    document.getElementById("copyListBtn2").addEventListener("click", function(){
+      var btn = this;
+      var lines = cartList().map(function(x){
+        return "• " + x.qty + " × " + x.d.name + " — " + money(x.d.price * x.qty) + (x.note ? " (" + x.note + ")" : "");
+      });
+      var g = cartTotal();
+      if(promoOn){ lines.push("App discount 10% (MAMANJOONMOBILEAPP): −" + money(g * 0.10)); lines.push("Total: " + money(g * 0.90)); }
+      else { lines.push("Total: " + money(g)); }
+      if(coName) lines.push("Name: " + coName);
+      if(coPhone) lines.push("Phone: " + coPhone);
+      var text = lines.join("\n");
+      function done(){ var old = btn.textContent; btn.textContent = "Copied ✓"; setTimeout(function(){ btn.textContent = old; }, 2000); }
+      function fallback(){
+        var ta = document.createElement("textarea");
+        ta.value = text; ta.setAttribute("readonly",""); ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        try{ document.execCommand("copy"); }catch(e){}
+        document.body.removeChild(ta); done();
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done, fallback); } else { fallback(); }
+    });
+  }
+
+  /* ---------------- HOURS / OPEN NOW ---------------- */
+  var OPEN_MIN = 10*60 + 30, CLOSE_MIN = 22*60;
+  var DAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  var table = document.getElementById("hoursTable");
+  var today = new Date().getDay();
+  var order = [1,2,3,4,5,6,0];
+  order.forEach(function(di){
+    var tr = document.createElement("tr");
+    if(di === today) tr.className = "today-row";
+    tr.innerHTML = "<td>" + DAYS[di] + (di === today ? " · Today" : "") + "</td><td>10:30 AM – 10:00 PM</td>";
+    table.appendChild(tr);
+  });
+
+  function tick(){
+    var now = new Date();
+    var mins = now.getHours()*60 + now.getMinutes();
+    var pill = document.getElementById("openPill");
+    var txt = document.getElementById("openText");
+    if(mins >= OPEN_MIN && mins < CLOSE_MIN){
+      pill.classList.remove("closed");
+      var left = CLOSE_MIN - mins, h = Math.floor(left/60), m = left % 60;
+      txt.textContent = "Open now · closes 10:00 PM" + (h < 2 ? " (" + (h>0 ? h + "h " : "") + m + "m left)" : "");
+    } else if(mins < OPEN_MIN){
+      pill.classList.add("closed");
+      txt.textContent = "Closed · opens today 10:30 AM";
+    } else {
+      pill.classList.add("closed");
+      txt.textContent = "Closed · opens tomorrow 10:30 AM";
+    }
+  }
+  tick(); setInterval(tick, 60000);
+
+  /* ---------------- PROMO CODE COPY ---------------- */
+  document.querySelectorAll("[data-copy]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var code = btn.getAttribute("data-copy");
+      var state = btn.querySelector(".copy-state");
+      function done(){
+        if(state && !state.getAttribute("data-old")) state.setAttribute("data-old", state.innerHTML);
+        btn.classList.add("copied");
+        if(state) state.textContent = "Copied ✓ · کپی شد";
+        setTimeout(function(){
+          btn.classList.remove("copied");
+          if(state && state.getAttribute("data-old")) state.innerHTML = state.getAttribute("data-old");
+        }, 2000);
+      }
+      function fallback(){
+        var ta = document.createElement("textarea");
+        ta.value = code; ta.setAttribute("readonly",""); ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        try{ document.execCommand("copy"); }catch(e){}
+        document.body.removeChild(ta); done();
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(code).then(done, fallback);
+      } else { fallback(); }
+    });
+  });
+})();
+</script>
+</body>
+</html>
