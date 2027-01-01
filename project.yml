@@ -1,0 +1,50 @@
+# XcodeGen project spec for Maman Joon McLean (iOS).
+#
+# The .xcodeproj is generated from this file — do not edit the generated
+# project by hand. Generate with:
+#
+#     brew install xcodegen   # once
+#     xcodegen generate       # creates MamanJoon.xcodeproj
+#
+# Codemagic runs both steps automatically (see codemagic.yaml).
+
+name: MamanJoon
+
+options:
+  bundleIdPrefix: com.aliyazdian
+  deploymentTarget:
+    iOS: "15.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    MARKETING_VERSION: "1.0.11"
+    CURRENT_PROJECT_VERSION: "12"
+    CODE_SIGN_STYLE: Automatic
+    SWIFT_VERSION: "5.0"
+
+targets:
+  MamanJoon:
+    type: application
+    platform: iOS
+    deploymentTarget: "15.0"
+    info:
+      path: MamanJoon/Sources/Info.plist
+    sources:
+      - path: MamanJoon/Sources
+      # The bundled web app is copied into the app bundle verbatim as the
+      # "Web" folder, so index.html sits next to assets-img/ exactly like
+      # in the Android wrapper's assets folder.
+      - path: MamanJoon/Web
+        type: folder
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.aliyazdian.mamanjoon
+        PRODUCT_NAME: MamanJoon
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1,2"
+        IPHONEOS_DEPLOYMENT_TARGET: "15.0"
+        # DEVELOPMENT_TEAM is intentionally not set here: Codemagic's
+        # fetch-signing-files + use-profiles steps configure signing from
+        # the App Store Connect integration at build time. For a local
+        # Xcode build, select Ali's team (H6VB857NPZ) in Signing & Capabilities.
