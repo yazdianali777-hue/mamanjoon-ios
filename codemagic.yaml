@@ -33,10 +33,6 @@ workflows:
       - name: Generate Xcode project
         script: |
           xcodegen generate
-      - name: Fetch signing files (creates them if missing)
-        script: |
-          app-store-connect fetch-signing-files "$BUNDLE_ID" \
-            --type IOS_APP_STORE --create
       - name: Set up keychain and provisioning profiles
         script: |
           keychain initialize
